@@ -199,8 +199,25 @@ function buildCommentDiv(data, div) {
 
 // time to string
 function tToS(time) {
-    return new Date(time*1000).toUTCString()
+    // Convert the Unix timestamp to a Date object
+    const date = new Date(time * 1000);  // time is in seconds, so multiply by 1000 to get milliseconds
+
+    const options = {
+      timeZone: 'Asia/Jerusalem',  
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
+      hour: 'numeric',
+      minute: 'numeric',
+      second: 'numeric'
+    };
+
+    // Convert to local date and time
+    const localTime = date.toLocaleString('en-IL', options);
+
+    return localTime;
 }
+
 
 
 async function lookForNewPost() {
